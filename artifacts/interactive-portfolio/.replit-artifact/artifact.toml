@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Interactive Portfolio"
+description = "An immersive retro desk portfolio with clickable objects leading to selected work, about, playground, and contact content."
+version = "1.0.0"
+id = "artifacts/interactive-portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25434
+
+[services.development]
+run = "pnpm --filter @workspace/interactive-portfolio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/interactive-portfolio", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/interactive-portfolio/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25434"
+BASE_PATH = "/"
