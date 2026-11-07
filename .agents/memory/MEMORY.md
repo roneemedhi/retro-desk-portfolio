@@ -1,1 +1,1 @@
-- [Portfolio recreation scope](portfolio-recreation-scope.md) — User confirmed the c-na.dev portfolio is theirs or their client's and intended for public use.
+- [Portfolio direction](portfolio-recreation-scope.md) — The original portfolio was superseded by a new personal portfolio and interiors editorial direction.

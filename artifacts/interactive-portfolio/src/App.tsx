@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Route, Switch } from 'wouter';
+import { Redirect, Route, Switch } from 'wouter';
 
 const roles = [
   ['2026', 'NEST Management Ltd.', 'AI Product & Strategy Consultant', 'B2B sports fintech', 'Evaluating enterprise SaaS scalability and practical AI innovation frameworks.'],
@@ -15,12 +15,12 @@ const roles = [
 ];
 
 const projects = [
-  ['Retro Coin Arena', 'A playful independent product experiment in nostalgic game loops and repeat engagement.', 'Independent concept'],
-  ['KritiForge AI Studio', 'An exploration of creator workflows, where generative tools meet a human-led making process.', 'Independent concept'],
-  ['LivingStudy', 'A focused learning experience shaped around useful routines and clear progress.', 'Independent concept'],
-  ['Enterprise RAG Hub', 'A systems-thinking demo for bringing trusted knowledge retrieval into enterprise workflows.', 'Independent technical demo'],
-  ['Multi-Tenant Recommendation Engine', 'A technical exploration of recommendations across distinct customer spaces.', 'Independent technical demo'],
-  ['CareerPilot AI', 'A concept for making career planning feel more navigable and personally useful.', 'Independent concept'],
+  ['Retro Coin Arena', 'A playful independent product experiment in nostalgic game loops and repeat engagement.', 'Independent concept', 'https://retro-coin-arena.replit.app/'],
+  ['KritiForge AI Studio', 'An exploration of creator workflows, where generative tools meet a human-led making process.', 'Independent concept', 'https://kriti-forge-ai-studio.replit.app/kritiforge-overview/'],
+  ['LivingStudy', 'A focused learning experience shaped around useful routines and clear progress.', 'Independent concept', 'https://living-study.replit.app/livingstudy-overview/'],
+  ['Quant Strategy Engine', 'An independent product experiment in analytical market dashboards and quantitative strategy workflows.', 'Independent technical demo', 'https://quant-strategy-engine.replit.app/market-pulse-overview/'],
+  ['Autonomous Agent Hub', 'An orchestration concept for exploring and managing self-directed AI agent workflows.', 'Independent concept', 'https://autonomous-agent-hub-roneemedhi.replit.app/relay-overview-deck/'],
+  ['CareerPilot AI', 'A concept for making career planning feel more navigable and personally useful.', 'Independent concept', 'https://mycareer-pilot-ai.replit.app/'],
 ];
 
 const hobbies = ['Cooking, trying new flavors', 'Travel; lived in India and the UK', 'Biographies, product strategy & behavioral economics', 'Cricket', 'Writing on AI product strategy and PM frameworks', 'Mentoring early-stage founders', '90s alt-rock', 'A daily 10-minute meditation'];
@@ -47,12 +47,12 @@ function App() {
               <div className="handwritten">Systems thinking.<br />Human outcomes.</div>
             </div>
           </section>
-          <div className="ticker" aria-label="Product leadership across multiple industries"><div>PRODUCT LEADERSHIP <i>✳</i> ENGINEERING FOUNDATION <i>✳</i> USEFUL OUTCOMES <i>✳</i> CLEAR DECISIONS <i>✳</i> TEAMS AT THEIR BEST <i>✳</i></div></div>
+          <div className="ticker" aria-label="Product leadership across multiple industries"><div>PRODUCT LEADERSHIP <i>·</i> ENGINEERING FOUNDATION <i>·</i> USEFUL OUTCOMES <i>·</i> CLEAR DECISIONS <i>·</i> TEAMS AT THEIR BEST <i>·</i></div></div>
           <section className="work-section page-section" id="work" data-testid="section-work">
             <div className="section-heading"><div><p className="eyebrow">01 / Selected work</p><h2>Products, not slide decks.</h2></div><p>Work across real product contexts, plus a few independent explorations. No borrowed wins; just the problems, systems and decisions behind the work.</p></div>
             <div className="work-feature"><div className="feature-image"><img src="/images/ronee-professional.jpg" alt="Ronee Medhi, product leader and engineering-minded builder." /><span>From engineering roots to product leadership</span></div><div className="feature-story"><p className="eyebrow">A through-line</p><h3>Understand the system.<br /><em>Find the human need.</em></h3><p>Across payments, small-business tools, wellness, agriculture and creator experiences, my work starts with the same question: what is the next step that should feel obvious?</p><a href="#experience" className="text-arrow">See the work in context <span aria-hidden="true">↗</span></a></div></div>
             <div className="projects-heading"><h3>Independent product explorations</h3><p>Concepts and demos are labeled clearly; they are not employer case studies.</p></div>
-            <div className="project-grid">{projects.map(([name, desc, label], i) => <article className={`project-card project-${i + 1}`} key={name} data-testid={`project-${i + 1}`}><span className="project-number">0{i + 1}</span><span className="project-label">{label}</span><h4>{name}</h4><p>{desc}</p><span className="project-arrow" aria-hidden="true">↗</span></article>)}</div>
+            <div className="project-grid">{projects.map(([name, desc, label, href], i) => <a className={`project-card project-${i + 1}`} href={href} key={name} target="_blank" rel="noreferrer" aria-label={`Open ${name}, an ${label.toLowerCase()}, in a new tab`} data-testid={`project-${i + 1}`}><span className="project-number">0{i + 1}</span><span className="project-label">{label}</span><h4>{name}</h4><p>{desc}</p><span className="project-arrow" aria-hidden="true">↗</span></a>)}</div>
             <a className="text-arrow full-portfolio" href="https://productbyronee.com/" target="_blank" rel="noreferrer" data-testid="link-full-portfolio">Explore the full project portfolio <span aria-hidden="true">↗</span></a>
           </section>
           <section className="about-section page-section" id="about" data-testid="section-about">
@@ -75,7 +75,7 @@ function App() {
           <footer className="site-footer"><a className="footer-brand" href="#top" data-testid="link-footer-home">RM <span>Ronee Medhi</span></a><span>Useful outcomes. Clear decisions. Good light.</span><span>© {new Date().getFullYear()} Ronee Medhi</span></footer>
         </main>
       </Route>
-      <Route path="/explore"><main><header className="site-header"><a className="wordmark" href="/" data-testid="link-home"><span className="monogram">RM</span><span>Ronee Medhi<small>Product leader · Engineering roots</small></span></a><a className="nav-contact" href="/#work">Explore the portfolio ↗</a></header><div className="alias-note"><p className="eyebrow">You found the side door</p><h1>Same portfolio,<br /><em>same Ronee.</em></h1><a className="button button-dark" href="/" data-testid="link-alias-home">Go to the main portfolio ↗</a></div></main></Route>
+      <Route path="/explore"><Redirect to="/" /></Route>
       <Route><main><header className="site-header"><a className="wordmark" href="/" data-testid="link-home"><span className="monogram">RM</span><span>Ronee Medhi<small>Product leader · Engineering roots</small></span></a></header><div className="alias-note"><p className="eyebrow">404 / Nothing here</p><h1>Let's get<br /><em>back to useful.</em></h1><a className="button button-dark" href="/" data-testid="link-404-home">Return to the portfolio ↗</a></div></main></Route>
     </Switch>
   );

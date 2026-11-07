@@ -191,7 +191,7 @@ img { display: block; max-width: 100%; }
   .hero { gap: 38px; padding-left: 4vw; padding-right: 4vw; min-height: 620px; }
   .hero-photo { min-height: 440px; height: 56vh; }
   .hero h1 { font-size: clamp(49px,8.1vw,76px); }
-  .handwritten { top: 6px; right: 0; }
+  .handwritten { display: none; }
   .page-section { padding: 82px 6vw; }
   .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .about-section { gap: 55px; }
