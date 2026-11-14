@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "16:9"
+previewPath = "/ronee-portfolio-film/"
+title = "Product by Ronee — Film"
+description = "A short animated portfolio film introducing Ronee Medhi's product leadership work and creative point of view."
+version = "1.0.0"
+id = "artifacts/ronee-portfolio-film"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/ronee-portfolio-film/" ]
+localPort = 25858
+
+[services.development]
+run = "pnpm --filter @workspace/ronee-portfolio-film run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ronee-portfolio-film", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ronee-portfolio-film/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25858"
+BASE_PATH = "/ronee-portfolio-film/"
