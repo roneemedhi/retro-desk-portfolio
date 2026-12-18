@@ -2,7 +2,7 @@
 
 > A retro-inspired interactive portfolio showcasing product and creative work.
 
-🚀 **Live Interactive Demo:** [Launch App](https://replit.com/@RoneeMedhi/Retro-Desk-Portfolio)  
+🚀 **Live Interactive Demo:** [Launch App](https://retrodesk.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ---
