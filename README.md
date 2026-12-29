@@ -9,6 +9,8 @@ A portfolio should show judgement as well as work. This retro desk presents prod
 
 ![Retro Desk Portfolio live demo home screen](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 An interactive retro-inspired portfolio for browsing product and creative work in one place.
