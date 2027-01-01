@@ -34,6 +34,7 @@ function App() {
         <main>
           <header className="site-header">
             <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Ronee Medhi, home" data-testid="link-home"><span className="monogram">RM</span><span>Ronee Medhi<small>Product leader · Engineering roots</small></span></a>
+            <button className="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme"><span data-theme-label>Dark</span></button>
             <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)} data-testid="button-menu">{menuOpen ? 'Close' : 'Menu'}</button>
             <nav id="main-nav" className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
               <a href="#work" onClick={closeMenu} data-testid="nav-work">Selected work</a><a href="#about" onClick={closeMenu} data-testid="nav-about">About</a><a href="#experience" onClick={closeMenu} data-testid="nav-experience">Experience</a><a href="#fieldnotes" onClick={closeMenu} data-testid="nav-fieldnotes">Field notes</a><a className="nav-contact" href="#contact" onClick={closeMenu} data-testid="nav-contact">Get in touch <span aria-hidden="true">↗</span></a>
